@@ -112,8 +112,10 @@
         `Warm wishes from ${name}!`+ 'May the year 2027 be your year. HIS goodness and blessings be upon you and your family';
 
       document.getElementById("messagePreview").textContent = message;
-      document.getElementById("sendBtn").href =
-          "https://whatsapp.com" + encodeURIComponent(message);
+
+      const waUrl = new URL("https://whatsapp.com");
+      waUrl.searchParams.set("text", message);
+      document.getElementById("sendBtn").href = waUrl.toString();
     }
 
     document.getElementById("senderName").addEventListener("input", updateCountdownAndMessage);
