@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year 2027 WhatsApp Greeting</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+      max-width: 460px;
+      margin: 40px auto;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .countdown {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .preview-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: #374151;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      background: #25D366;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .btn:hover { background: #1ebe5d; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="countdown" id="countdown">Calculating time to 2027...</div>
+
+    <label for="senderName">Enter Your Name</label>
+    <input type="text" id="senderName" placeholder="Type your name here..." autofocus />
+
+    <div class="preview-box" id="messagePreview"></div>
+
+    <a id="sendBtn" class="btn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+
+  <script>
+    const targetDate = new Date("2027-01-01T00:00:00");
+    let hoursRemaining = "";
+
+    function updateCountdownAndMessage() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "Happy New Year 2027!";
+        hoursRemaining = "0 hours";
+      } else {
+        const totalHours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        hoursRemaining = `${totalHours} hours and ${minutes} minutes`;
+        document.getElementById("countdown").textContent =
+          `Time to 2027: ${totalHours}h ${minutes}m ${seconds}s`;
+      }
+
+      const name = document.getElementById("senderName").value.trim() || "[Your Name]";
+
+      // Edit the message text below to customize the auto-generated greeting
+      const message =
+        `Happy New Year! 🎉\n\n` +
+        `With only ${hoursRemaining} left until 2027, I am sending my best wishes for a healthy, peaceful, and successful year ahead.\n\n` +
+        `Warm wishes from ${name}!`+ 'May the year 2027 be your year. HIS goodness and blessings be upon you and your family';
+
+      document.getElementById("messagePreview").textContent = message;
+      document.getElementById("sendBtn").href =
+        `https://wa.me{encodeURIComponent(message)}`;
+    }
+
+    document.getElementById("senderName").addEventListener("input", updateCountdownAndMessage);
+
+    updateCountdownAndMessage();
+    setInterval(updateCountdownAndMessage, 1000);
+  </script>
+</body>
+</html>
