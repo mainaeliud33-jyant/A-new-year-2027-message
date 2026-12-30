@@ -113,9 +113,12 @@
 
       document.getElementById("messagePreview").textContent = message;
 
-      const waUrl = new URL("https://whatsapp.com");
-      waUrl.searchParams.set("text", message);
-      document.getElementById("sendBtn").href = waUrl.toString();
+     const waUrl = new URL("https://whatsapp.com");
+         waUrl.hostname = "https://whatsapp.com";
+         waUrl.pathname = "/send";
+         waUrl.searchParams.set("text", message);
+     document.getElementById("sendBtn").href = waUrl.toString();
+
     }
 
     document.getElementById("senderName").addEventListener("input", updateCountdownAndMessage);
