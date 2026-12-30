@@ -113,7 +113,8 @@
 
       document.getElementById("messagePreview").textContent = message;
       document.getElementById("sendBtn").href =
-        `https://wa.me{encodeURIComponent(message)}`;
+           `https://wa.me{encodeURIComponent(message)}`;
+
     }
 
     document.getElementById("senderName").addEventListener("input", updateCountdownAndMessage);
